@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#210d18">
+  <meta name="description" content="هدية صغيرة لشروق — حكاية لسه بتبدأ.">
+  <title>إلى شروق ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --wine: #210d18;
+      --wine2: #40172a;
+      --pink: #d99aaa;
+      --rose: #c58b79;
+      --cream: #fff3e9;
+      --gold: #e8c78c;
+      --muted: #cdb9bf;
+      --glass: rgba(255, 245, 241, .075)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--wine);
+      color: var(--cream);
+      font-family: "Cairo", "Tajawal", sans-serif;
+      overflow-x: hidden
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(ellipse at 15% 10%, #64243c66, transparent 42%), radial-gradient(ellipse at 90% 55%, #8b4b4c30, transparent 38%), linear-gradient(145deg, #170912, #2c101e 55%, #180b13)
+    }
+
+    #progress {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      box-shadow: 0 0 12px var(--gold)
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #ffe7b0;
+      opacity: .65;
+      animation: twinkle 3s infinite ease-in-out
+    }
+
+    @keyframes twinkle {
+      50% {
+        opacity: .15;
+        transform: scale(.5)
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-13px)
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes glow {
+      50% {
+        text-shadow: 0 0 24px #e8c78c99, 0 0 50px #d99aaa66
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0
+    }
+
+    .wrap {
+      width: min(1080px, 92%);
+      margin: auto
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #1b0b14c9;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #ffffff12
+    }
+
+    .navin {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--gold)
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .navlinks a:hover {
+      color: var(--gold)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #e9c88f, #d79ca8);
+      color: #321321;
+      font-weight: 800;
+      box-shadow: 0 8px 28px #d99aaa24;
+      transition: .25s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px #d99aaa44
+    }
+
+    .btn.ghost {
+      background: #ffffff0c;
+      color: var(--cream);
+      border: 1px solid #ffffff24;
+      box-shadow: none
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 70px 0 80px;
+      position: relative
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 12px
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 9vw, 88px);
+      line-height: 1.25;
+      margin: 14px 0;
+      color: #f5d8a5;
+      animation: glow 4s infinite
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 14px auto 28px;
+      color: #e6cdd2;
+      font-size: clamp(15px, 2.2vw, 19px);
+      line-height: 2
+    }
+
+    .hero .hint {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #b99da7
+    }
+
+    .section {
+      padding: 76px 0;
+      scroll-margin-top: 70px
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px
+    }
+
+    .section-head .eyebrow {
+      font-size: 11px
+    }
+
+    .section h2 {
+      font-size: clamp(25px, 5vw, 40px);
+      margin: 8px 0;
+      color: #f3d7b0
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: linear-gradient(145deg, #ffffff12, #ffffff05);
+      border: 1px solid #ffffff18;
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 50px #0002;
+      transition: .3s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #e8c78c66
+    }
+
+    .card .ico {
+      font-size: 25px;
+      margin-bottom: 9px
+    }
+
+    .card h3 {
+      color: var(--gold);
+      margin: 0 0 8px;
+      font-size: 18px
+    }
+
+    .card p {
+      color: #e0cbd0;
+      line-height: 1.9;
+      margin: 0;
+      font-size: 14px
+    }
+
+    .card small {
+      display: block;
+      color: #b99da7;
+      margin-top: 13px
+    }
+
+    .timeline {
+      max-width: 760px;
+      margin: auto;
+      position: relative
+    }
+
+    .timeline:before {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(var(--gold), #d99aaa22)
+    }
+
+    .event {
+      position: relative;
+      padding: 0 42px 25px 0
+    }
+
+    .event:before {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 16px #e8c78c88
+    }
+
+    .event h3 {
+      margin: 0;
+      color: #f1d6b2;
+      font-size: 17px
+    }
+
+    .event p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .photo {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #ffffff25;
+      min-height: 220px;
+      background: #321522
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform .7s
+    }
+
+    .photo:hover img {
+      transform: scale(1.04)
+    }
+
+    .photo.tall {
+      grid-row: span 2
+    }
+
+    .photo.tall img {
+      height: 100%;
+      min-height: 450px
+    }
+
+    .zodiac {
+      text-align: center;
+      background: radial-gradient(circle, #8e536044, transparent 65%);
+      padding: 32px;
+      border-radius: 28px;
+      border: 1px solid #ffffff16
+    }
+
+    .zodiac .symbol {
+      font-size: 70px;
+      color: var(--gold);
+      animation: float 4s infinite
+    }
+
+    .zodiac p {
+      max-width: 650px;
+      margin: 12px auto;
+      color: #e4cbd1;
+      line-height: 2
+    }
+
+    .envelope-area {
+      text-align: center
+    }
+
+    .envelope {
+      width: min(310px, 85vw);
+      height: 190px;
+      margin: 25px auto 18px;
+      position: relative;
+      background: linear-gradient(135deg, #c98d91, #8d465d);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px #0004;
+      cursor: pointer;
+      perspective: 600px
+    }
+
+    .envelope:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(35deg, transparent 49%, #e8b8ae 50%) left bottom/50% 100% no-repeat, linear-gradient(-35deg, transparent 49%, #dba3a4 50%) right bottom/50% 100% no-repeat;
+      border-radius: 0 0 12px 12px
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 55%;
+      background: #e2b3a8;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .8s;
+      z-index: 3
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 68px;
+      left: calc(50% - 19px);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f3d49c;
+      color: #74364a;
+      display: grid;
+      place-items: center
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg)
+    }
+
+    .letter {
+      display: none;
+      text-align: right;
+      max-width: 720px;
+      margin: 22px auto;
+      padding: 26px;
+      border-radius: 20px;
+      background: #fff2e7;
+      color: #4b2633;
+      line-height: 2.1;
+      white-space: pre-line;
+      box-shadow: 0 18px 55px #0004
+    }
+
+    .letter.show {
+      display: block;
+      animation: rise .8s
+    }
+
+    .cake {
+      font-size: 60px;
+      animation: float 3s infinite
+    }
+
+    .birthday-date {
+      font-size: clamp(32px, 7vw, 58px);
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 3px
+    }
+
+    .gift {
+      min-height: 165px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      cursor: pointer
+    }
+
+    .gift .boxicon {
+      font-size: 55px;
+      transition: .4s
+    }
+
+    .gift:hover .boxicon {
+      transform: rotate(-8deg) scale(1.12)
+    }
+
+    .gift .reveal {
+      display: none;
+      color: #f3d6aa;
+      line-height: 1.9;
+      margin-top: 12px
+    }
+
+    .gift.opened .reveal {
+      display: block;
+      animation: rise .5s
+    }
+
+    .gift.opened .boxicon {
+      transform: scale(1.12)
+    }
+
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px
+    }
+
+    .final {
+      text-align: center;
+      padding: 100px 0
+    }
+
+    .final h2 {
+      font-size: clamp(38px, 9vw, 76px);
+      color: var(--gold);
+      animation: glow 4s infinite
+    }
+
+    .final p {
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 2;
+      color: #e8cfd4
+    }
+
+    .hidden-heart {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 15;
+      opacity: .17;
+      font-size: 17px;
+      transition: .3s
+    }
+
+    .hidden-heart:hover {
+      opacity: 1;
+      transform: scale(1.3)
+    }
+
+    .backtop {
+      position: fixed;
+      left: 18px;
+      bottom: 58px;
+      z-index: 20;
+      border: 1px solid #ffffff22;
+      background: #351626;
+      color: var(--cream);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: none
+    }
+
+    .backtop.show {
+      display: block
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #12070deF;
+      z-index: 60;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      text-align: center
+    }
+
+    .modal.show {
+      display: grid;
+      animation: rise .5s
+    }
+
+    .modal .inside {
+      max-width: 700px
+    }
+
+    .modal h2 {
+      color: var(--gold);
+      font-size: clamp(30px, 7vw, 54px)
+    }
+
+    .modal p {
+      line-height: 2;
+      color: #f0dce0
+    }
+
+    .close {
+      margin-top: 18px
+    }
+
+    .reveal {
+      transition: .3s
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #a98e99;
+      font-size: 12px;
+      border-top: 1px solid #ffffff12
+    }
+
+    @media(max-width:650px) {
+      .navlinks {
+        display: none
+      }
+
+      .hero {
+        min-height: 82vh
+      }
+
+      .section {
+        padding: 58px 0
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .photo.tall img {
+        min-height: 320px
+      }
+
+      .photo img {
+        min-height: 155px
+      }
+
+      .card {
+        padding: 18px
+      }
+
+      .letter {
+        padding: 20px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="progress"></div>
+  <div id="stars"></div>
+  <header class="nav">
+    <div class="wrap navin"><a class="brand" href="#home">شروق ♡</a>
+      <nav class="navlinks"><a href="#details">تفاصيل</a><a href="#beginning">البداية</a><a href="#letter">رسالة</a><a
+          href="#birthday">عيد ميلاد</a><a href="#gifts">مفاجآت</a></nav><a class="btn ghost" href="#letter">رسالة ليكي
+        ✉️</a>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow">حاجة صغيرة معمولة مخصوص</div>
+        <h1>اسمه شروق ❤️</h1>
+        <p>كان فيه اسم... واضح إن بعض الأسماء بتكون شبه أصحابها؛ فيها نور ودفا، وتسيب انطباع حلو من غير مجهود.</p><a
+          class="btn" href="#details">يلا نبدأ الحكاية ✨</a>
+        <div class="hint">خدي وقتك في اللفّة... فيه تفاصيل مستخبية 😉</div>
+      </div>
+    </section>
+    <section class="section wrap" id="details">
+      <div class="section-head">
+        <div class="eyebrow">HER LITTLE UNIVERSE</div>
+        <h2>شوية تفاصيل عن أجمل صدفة ❤️</h2>
+        <p>حاجات بسيطة، بس لفتت انتباهي.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico">🌅</div>
+          <h3>اسمك: شروق</h3>
+          <p>اسم شبه معناه... فيه نور ودفا.</p><small>اضغطي على الكارت وخدي بالك من المعنى ✨</small>
+        </article>
+        <article class="card">
+          <div class="ico">♎</div>
+          <h3>برج الميزان</h3>
+          <p>الميزان، برج الجمال والتوازن.</p><small>23 سبتمبر – 22 أكتوبر</small>
+        </article>
+        <article class="card">
+          <div class="ico">🎂</div>
+          <h3>يوم ميلادك</h3>
+          <p>26 سبتمبر 2009 — يوم مميز اتولدت فيه واحدة اسمها شروق.</p><small>التاريخ اللي يستاهل يتكتب بالدهبي</small>
+        </article>
+        <article class="card">
+          <div class="ico">🤎</div>
+          <h3>العيون البني</h3>
+          <p>لون عيونك البني من التفاصيل اللي شدت انتباهي ليكي.</p><small>تفصيلة ليها حضورها</small>
+        </article>
+        <article class="card">
+          <div class="ico">🌷</div>
+          <h3>ابتسامتك</h3>
+          <p>فيه تفاصيل في ابتسامتك بتخليها مميزة وصعب متلاحظهاش.</p><small>ابتسامة تستاهل صورة لوحدها</small>
+        </article>
+        <article class="card">
+          <div class="ico">💌</div>
+          <h3>تفاصيلك</h3>
+          <p>من التفاصيل الجميلة اللي لفتت نظري فيكي، وخلّت عندي فضول أعرف عنك أكتر.</p><small>والحكاية لسه في
+            أولها</small>
+        </article>
+      </div>
+    </section>
+    <section class="section wrap" id="beginning">
+      <div class="section-head">
+        <div class="eyebrow">CHAPTER ONE</div>
+        <h2>حكاية لسه بتبدأ...</h2>
+      </div>
+      <p style="text-align:center;max-width:760px;margin:0 auto 34px;line-height:2;color:#e4cbd1">بقالنا حوالي 14 يوم
+        بنتكلم، ويمكن المدة مش كبيرة، بس ساعات مش محتاج وقت طويل عشان حد يلفت انتباهك ويخليك تستنى كلامه.</p>
+      <div class="timeline">
+        <div class="event">
+          <h3>بداية الكلام</h3>
+          <p>أول خطوة في معرفة شخص جديد.</p>
+        </div>
+        <div class="event">
+          <h3>أول أيام التعارف</h3>
+          <p>كلام بسيط، ومعاه فضول لطيف.</p>
+        </div>
+        <div class="event">
+          <h3>تفاصيل صغيرة بدأت تلفت انتباهي</h3>
+          <p>اسمك، ابتسامتك، وحاجات تانية جميلة.</p>
+        </div>
+        <div class="event">
+          <h3>فضول أعرف عنك أكتر</h3>
+          <p>من غير استعجال... كل حاجة بوقتها.</p>
+        </div>
+        <div class="event">
+          <h3>ولسه الحكاية في أولها...</h3>
+          <p>والباقي تكتبه الأيام.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="photos">
+      <div class="section-head">
+        <div class="eyebrow">A FEW MOMENTS</div>
+        <h2>صور بتكمّل الحكاية 📷</h2>
+        <p>ثلاث لقطات حلوة زي ما هي.</p>
+      </div>
+      <div class="gallery">
+        <div class="photo tall"><img src="assets/shorouk-collage.jpg" alt="مجموعة صور لشروق"></div>
+        <div class="photo"><img src="assets/shorouk-portrait.jpg" alt="صورة قريبة لشروق بالحجاب الوردي"></div>
+        <div class="photo"><img src="assets/shorouk-mirror.jpg" alt="صورة مرآة لشروق"></div>
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="section-head">
+        <div class="eyebrow">LIBRA ♎</div>
+        <h2>شروق × برج الميزان</h2>
+      </div>
+      <div class="zodiac">
+        <div class="symbol">♎</div>
+        <div style="color:var(--gold)">عنصره: الهواء · 23 سبتمبر – 22 أكتوبر</div>
+        <p>مش عارف إذا كان البرج فعلاً بيعبر عن الشخصية ولا لأ، بس اسم شروق لوحده فيه توازن وجمال.</p>
+        <div style="font-size:22px;letter-spacing:9px;color:#f0d7a8">✦　·　✧　·　✦</div>
+      </div>
+    </section>
+    <section class="section wrap" id="letter">
+      <div class="section-head">
+        <div class="eyebrow">A LITTLE LETTER</div>
+        <h2>في رسالة صغيرة ليكي...</h2>
+        <p>دوسي على الظرف عشان تفتحي الرسالة.</p>
+      </div>
+      <div class="envelope-area">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف">
+          <div class="flap"></div>
+          <div class="seal">♥</div>
+        </div><button class="btn" id="openLetter">افتحي الرسالة ✉️</button>
+      </div>
+      <div class="letter" id="letterText">شروق،
+
+        يمكن إحنا بقالنا حوالي 14 يوم بس بنتكلم، ويمكن لسه معرفش عنك كل حاجة، بس حبيت أقولك إنك قدرتي تلفتي انتباهي
+        بطريقة جميلة.
+
+        فيه تفاصيل صغيرة فيكي بحب ألاحظها، زي لون عيونك البني، وابتسامتك، وحتى اسمك اللي كل ما أسمعه بحس إنه لايق عليكي.
+
+        مش مستعجل على أي حاجة، ومش عايز أسبق الأيام، بس حبيت أعملك حاجة مختلفة وأقولك إن وجودك في الأيام دي بقى حاجة
+        لطيفة بالنسبالي.
+
+        أتمنى دايمًا أشوفك مبسوطة، وأتمنى الأيام الجاية تكون مليانة لحظات حلوة وضحك وذكريات جميلة.
+
+        من حد شايف فيكي حاجة مميزة ❤️</div>
+    </section>
+    <section class="section wrap" id="birthday">
+      <div class="section-head">
+        <div class="eyebrow">A DAY TO CELEBRATE</div>
+        <h2>26 سبتمبر... يوم مميز 🎂</h2>
+      </div>
+      <div class="zodiac">
+        <div class="cake">🎂</div>
+        <div class="birthday-date">26 / 09 / 2009</div>
+        <p>في يوم 26 سبتمبر، اتولدت شروق... ويمكن يومها مكنش حد يعرف إن فيه حد في المستقبل هيحب تفاصيلها بالشكل ده.</p>
+        <button class="btn" id="wishBtn">ابعتي أمنية لنفسك ✨</button>
+        <p id="wish" style="display:none;color:var(--gold);margin-top:20px">أتمنى كل أمنية حلوة جواكي تلاقي طريقها
+          للنور، وتفضلي دايمًا مبسوطة. ❤️</p>
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="section-head">
+        <div class="eyebrow">A LITTLE FUN</div>
+        <h2>مش كله كلام رومانسي بقى 😂</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico">⚠️</div>
+          <h3>تحذير مهم</h3>
+          <p>التعامل مع شروق ممكن يسبب ابتسامة مفاجئة من غير أي أسباب واضحة.</p>
+        </article>
+        <article class="card">
+          <div class="ico">😂</div>
+          <h3>معلومة مش مهمة بس مهمة</h3>
+          <p>اسم شروق من الأسماء اللي تحس إنها بتبدأ يومك بحاجة حلوة.</p>
+        </article>
+        <article class="card">
+          <div class="ico">🔬</div>
+          <h3>بحث علمي جدًا</h3>
+          <p>بعد حوالي 14 يوم كلام، تم اكتشاف إن فيه شخص بقى عنده فضول يعرف تفاصيل أكتر عن شروق.</p>
+        </article>
+        <article class="card">
+          <div class="ico">📰</div>
+          <h3>آخر الأخبار</h3>
+          <p>لسه مش عارفين الحكاية هتوصل لفين، بس البداية لطيفة جدًا.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section wrap" id="gifts">
+      <div class="section-head">
+        <div class="eyebrow">THREE LITTLE SURPRISES</div>
+        <h2>اختاري مفاجأة صغيرة 🎁</h2>
+        <p>كل صندوق جواه رسالة مختلفة.</p>
+      </div>
+      <div class="grid">
+        <article class="card gift" tabindex="0">
+          <div>
+            <div class="boxicon">🎁</div>
+            <h3>المفاجأة الأولى</h3>
+            <div class="reveal">يمكن معرفش المستقبل مخبي إيه، بس مبسوط إني عرفتك.</div>
+          </div>
+        </article>
+        <article class="card gift" tabindex="0">
+          <div>
+            <div class="boxicon">🎀</div>
+            <h3>المفاجأة التانية</h3>
+            <div class="reveal">خلي ضحكتك دايمًا موجودة، لأنها من أجمل التفاصيل.</div>
+          </div>
+        </article>
+        <article class="card gift" tabindex="0">
+          <div>
+            <div class="boxicon">💝</div>
+            <h3>المفاجأة التالتة</h3>
+            <div class="reveal">لسه فيه حاجات كتير حلوة ممكن نعرفها عن بعض.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="final wrap">
+      <div class="eyebrow">AND FINALLY...</div>
+      <h2>وفي النهاية...</h2>
+      <p>مش لازم تكون الحكاية طويلة عشان تكون مميزة، ساعات 14 يوم كفاية يخلّوا شخص ياخد مكان مختلف وسط تفاصيل يومك.</p>
+      <h2>شــــروق ❤️</h2>
+      <p>دي مجرد بداية حكاية... والباقي تكتبه الأيام.</p><button class="btn" id="finalBtn">لسه المفاجأة مخلصتش...
+        👀</button>
+    </section>
+  </main>
+  <footer>اتعملت بكل هدوء وذوق عشان ترسم ابتسامة ❤️</footer>
+  <button class="hidden-heart" id="secret" aria-label="سر صغير">♡</button><button class="backtop" id="backtop"
+    aria-label="العودة للأعلى">↑</button>
+  <div class="modal" id="modal">
+    <div class="inside">
+      <div style="font-size:46px">❤️✨</div>
+      <h2>بالمناسبة يا شروق...</h2>
+      <p>مش عارف إذا كنتي لاحظتي ولا لأ، بس أنا عملت الموقع ده بكل تفاصيله عشان أرسم ابتسامة على وشك.<br>مش مستني منك رد
+        معين، ولا عايز أحطك في موقف محرج.<br>كل اللي كنت عايزه إنك تعرفي إن فيه حد خد باله من تفاصيلك، وحب يعملك حاجة
+        مختلفة عشانك.<br>أتمنى تكوني ابتسمتي ولو مرة واحدة وإنتي بتتفرجي عليه ❤️</p>
+      <h3 style="color:var(--gold)">Have a beautiful day, Shorouk ✨</h3><button class="btn ghost close"
+        id="closeModal">اقفلي المفاجأة</button>
+    </div>
+  </div>
+  <script>
+    const $ = s => document.querySelector(s);
+    const stars = $('#stars');
+    for (let i = 0; i < 55; i++) { let e = document.createElement('i'); e.className = 'star'; e.style.left = Math.random() * 100 + '%'; e.style.top = Math.random() * 100 + '%'; e.style.animationDelay = Math.random() * 4 + 's'; e.style.opacity = .2 + Math.random() * .6; stars.appendChild(e) }
+    window.addEventListener('scroll', () => { let h = document.documentElement; $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; $('#backtop').classList.toggle('show', h.scrollTop > 500) });
+    $('#backtop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openLetter() { $('#envelope').classList.add('open'); $('#letterText').classList.add('show'); $('#openLetter').textContent = 'الرسالة اتفتحت ❤️'; }
+    $('#openLetter').onclick = openLetter; $('#envelope').onclick = openLetter; $('#envelope').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter() } };
+    $('#wishBtn').onclick = () => { $('#wish').style.display = 'block'; $('#wishBtn').textContent = 'أمنية من القلب ✨' };
+    document.querySelectorAll('.gift').forEach(g => { const toggle = () => g.classList.toggle('opened'); g.onclick = toggle; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } } });
+    $('#secret').onclick = () => { alert('أهو لقيتي أول سر... بس لسه فيه تفاصيل كتير متستخبية 😉❤️'); $('#secret').textContent = '♥' };
+    $('#finalBtn').onclick = () => $('#modal').classList.add('show'); $('#closeModal').onclick = () => $('#modal').classList.remove('show'); $('#modal').onclick = e => { if (e.target.id === 'modal') $('#modal').classList.remove('show') };
+  </script>
+</body>
+
+</html>
